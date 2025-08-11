@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Đăng nhập vào Lew Food</h2>
+        <form action="login.php" method="POST">
+            
+            <div class="role-selector">
+                <input type="radio" id="role_customer" name="role_choice" value="customer" checked onchange="toggleAccessCode()">
+                <label for="role_customer">Người dùng</label>
+                
+                <input type="radio" id="role_driver" name="role_choice" value="driver" onchange="toggleAccessCode()">
+                <label for="role_driver">Tài xế</label>
+
+                <input type="radio" id="role_admin" name="role_choice" value="admin" onchange="toggleAccessCode()">
+                <label for="role_admin">Quản lý</label>
+            </div>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Mật khẩu:</label>
+            <input type="password" id="password" name="password" required>
+            
+            <div id="access_code_div" style="display: none;">
+                <label for="access_code">Mã truy cập:</label>
+                <input type="text" id="access_code" name="access_code" placeholder="Nhập mã cho Admin hoặc Tài xế">
+            </div>
+
+            <input type="submit" value="Đăng nhập">
+        </form>
+        <p>Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+    </div>
+
+    <script>
+        function toggleAccessCode() {
+            var accessCodeDiv = document.getElementById('access_code_div');
+            var isAdmin = document.getElementById('role_admin').checked;
+            var isDriver = document.getElementById('role_driver').checked;
+
+            if (isAdmin || isDriver) {
+                accessCodeDiv.style.display = 'block'; // Hiện ô nhập mã
+            } else {
+                accessCodeDiv.style.display = 'none'; // Ẩn ô nhập mã
+            }
+        }
+    </script>
+</body>
+</html>
